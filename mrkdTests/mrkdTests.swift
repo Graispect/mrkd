@@ -8,6 +8,7 @@
 //  back). These tests pin the timing rules down.
 //
 
+import CoreLocation
 import Foundation
 import SwiftData
 import Testing
