@@ -15,6 +15,12 @@ every mark lives on your map: a personal record of where you've been and what ma
   <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b2/f9/93/b2f993b1-8e28-2099-c858-c1cc1cfd6aad/4.png/460x996bb-60.jpg" width="180" alt="list of marks">
 </p>
 
+### try it
+
+- **on iphone:** [get it on the app store](https://apps.apple.com/us/app/mrkd/id6785252342).
+- **run the code:** see [run it](#run-it) below. it runs on the free ios simulator in xcode.
+- **see the tests:** every push runs them automatically. [watch the runs here](https://github.com/Graispect/mrkd/actions).
+
 ---
 
 ### four kinds of marks
