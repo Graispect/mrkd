@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>mrkd uses your location to save where you've been, want to go, or things you've got — for example, tagging a restaurant you visited with its address on your personal map.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>mrkd uses your camera to capture glimpses.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>mrkd accesses your photos so you can attach glimpses.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>mrkd saves camera glimpses to your photo library.</string>
+</dict>
+</plist>

@@ -1,51 +1,81 @@
-# mrkd
+# mrkd (by graispect)
 
-a map of your life. pin the memories, glimpses, and wishlists that actually
-mean something to you. more of a to-do list. 
+[![tests](https://github.com/Graispect/mrkd/actions/workflows/tests.yml/badge.svg)](https://github.com/Graispect/mrkd/actions/workflows/tests.yml)
+&nbsp;·&nbsp; [app store](https://apps.apple.com/us/app/mrkd/id6785252342) &nbsp;·&nbsp; [portfolio](https://graispect.com/portfolio/)
 
-a private trail of you.
+a life-mapping app.
+mark your beens. mark your gots. mark your wills. mark your wants.
 
-## concept
+every mark lives on your map: a personal record of where you've been and what matters to you.
 
-most of what matters happens *somewhere*.
-mrkd turns pins on a real map, sorted by what they are to you:
-been. will. want. got.
-built quietly, privacy-first.
+<p>
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ab/05/64/ab056406-2d7b-c392-a906-5f2b85535dee/1.png/460x996bb-60.jpg" width="180" alt="map">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/17/a7/8f/17a78f0d-5733-c0e9-89a8-fb3e5f974f3c/2.png/460x996bb-60.jpg" width="180" alt="adding a mark">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bc/61/bc/bc61bcd5-fdfa-3c53-b57e-cbbe0a4df8eb/3.png/460x996bb-60.jpg" width="180" alt="marks on the map">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b2/f9/93/b2f993b1-8e28-2099-c858-c1cc1cfd6aad/4.png/460x996bb-60.jpg" width="180" alt="list of marks">
+</p>
 
-## what i worked on
+---
 
-- designed the ui in the my visual language: retro, minimal, intentional.
-- built the map + pin system on apple maps / mapkit.
-- implemented location services through reverse geocoding (coordinates → readable place) and manual address search.
-- designed the 4 mark (mrk) types.
-- built the flow for dropping a pin from a tap *or* a typed place name.
+### four kinds of marks
 
-## features
+| mark | meaning | what happens later |
+|---|---|---|
+| **been** | places you've been | resurfaces as a memory, weeks or months later |
+| **will** | places you'll go | stays on your map |
+| **want** | things you're after | a gentle nudge once a month |
+| **got** | things you've gotten | a want you got is linked back to the original want |
 
-- apple maps integration via mapkit.
-- reverse geocoding and turn a mrk (mark) point into an address.
-- manual address search. 
-- category system.
-- privacy-first: your map is yours, no social graph, no feed.
+### how it's built
 
-## status
+```
+mrkd/
+├── Models/Mark.swift            the mark model (swiftdata) + resurface & nudge rules
+├── Services/
+│   ├── LocationManager.swift    current location + reverse geocoding
+│   ├── ResurfaceManager.swift   finds memories that are due, turns wants into gots
+│   ├── NotificationManager.swift
+│   └── HapticManager.swift
+├── Views/                       map, list, add-a-mark, search, camera, resurface, celebration
+└── Theme.swift                  colours + the vt323 type
+mrkdWidget/                      home-screen widget
+mrkdTests/                       unit tests
+```
 
-shipped. live on the app store. the repository is public for portfolio
-visibility but full implementation details are intentionally limited.
+- **swiftdata** stores every mark on-device. the store lives in an app group so the widget can read it. the container is configured to be cloudkit-ready.
+- **mapkit + core location** handle the map, your current location, reverse geocoding (coordinates → a readable address) and manual address search.
+- **resurfacing**: a "been" mark comes back after a hand-picked number of days (21, 33, 73… up to 333), so memories show up when you're not expecting them.
+- **nudges**: a "want" gets a gentle nudge once a month until you get it. accepting a nudge resets the clock.
 
-## stack
+### tests
 
-- swift / swiftui.
-- mapkit / corelocation.
-- reverse geocoding + manual address search.
-- figma, procreate, sketch. (ui & icon design)
+mrkd's quiet features run on dates. if they break, nothing crashes; the memory just never comes back. so the tests cover:
 
-## links
+- only "been" marks resurfacing, and only after their delay
+- a memory resurfacing once, not every time the app opens
+- only "want" marks being nudged, monthly, with the clock resetting on accept
+- turning a want into a got (checked in a throwaway in-memory store)
+- the debug fast-resurface flag staying off in shipped builds
 
-- app store: https://apps.apple.com/us/app/mrkd/id6785252342
-- website: https://graispect.com
-- privacy: https://graispect.com/privacy
-- terms: https://graispect.com/terms
-- support: https://graispect.com/support
+run them in xcode with **⌘U**, or let [github actions](.github/workflows/tests.yml) run them on every push.
+
+### run it
+
+1. open `mrkd.xcodeproj` in xcode 26 or newer.
+2. pick an iphone simulator and press **⌘R**.
+
+requires ios 18.6+. the app and widget share data through an app group, so signing with your own team means changing the group id.
+
+### stack
+
+swift · swiftui · swiftdata · mapkit · core location · widgetkit · user notifications
+
+### privacy
+
+no account, no server, no analytics. marks stay on your device. the app store privacy label is "data not collected".
+
+---
+
+designed, built and shipped by [mk](https://graispect.com/portfolio/) under graispect llc.
 
 peace, mk
